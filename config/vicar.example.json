@@ -1,0 +1,35 @@
+{
+  "port": 8364,
+  "database": "vicar-discord.sqlite",
+  "source": "urn:vicar:discord",
+  "discord": { "tokenEnv": "DISCORD_BOT_TOKEN" },
+  "portalChat": { "url": "https://samuelcheston.com/api/chat", "destinations": ["community"] },
+  "accounts": {
+    "panelURL": "https://armorial.example.com/vicar",
+    "armorialURL": "http://127.0.0.1:2778",
+    "yggdrasilURL": "http://127.0.0.1:2770",
+    "profileLookup": { "clientIdEnv": "VICAR_PROFILE_CLIENT_ID", "clientSecretEnv": "VICAR_PROFILE_CLIENT_SECRET" }
+  },
+  "services": {
+    "mc": {
+      "commandURL": "http://127.0.0.1:8361/v1/commands",
+      "commandTokenEnv": "DISCORD_MC_COMMAND_TOKEN",
+      "producerTokenEnv": "DISCORD_MC_PRODUCER_TOKEN",
+      "destinations": ["community"]
+    },
+    "ha": {
+      "commandURL": "http://127.0.0.1:8362/v1/commands",
+      "commandTokenEnv": "DISCORD_HA_COMMAND_TOKEN",
+      "producerTokenEnv": "DISCORD_HA_PRODUCER_TOKEN",
+      "destinations": ["community"]
+    }
+  },
+  "groups": {
+    "community": {
+      "externalIdEnv": "DISCORD_CHANNEL_ID",
+      "locale": "zh-CN",
+      "chat": { "enabled": false, "tokenEnv": "DISCORD_MC_CHAT_TOKEN" },
+      "routes": { "mc.status": "mc", "ha.status": "ha" }
+    }
+  }
+}
