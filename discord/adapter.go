@@ -52,6 +52,12 @@ func (a *Adapter) event(m *dg.Message) (bridge.Event, bool) {
 		return e, false
 	}
 	e.Group, e.ID, e.Sender = m.ChannelID, m.ID, m.Author.ID
+	e.SenderName = m.Author.GlobalName
+	if m.Member != nil && m.Member.Nick != "" {
+		e.SenderName = m.Member.Nick
+	} else if e.SenderName == "" {
+		e.SenderName = m.Author.Username
+	}
 	e.Content = strings.TrimLeft(m.Content, " \t")
 	for _, u := range m.Mentions {
 		if u == nil || u.ID != a.id {
